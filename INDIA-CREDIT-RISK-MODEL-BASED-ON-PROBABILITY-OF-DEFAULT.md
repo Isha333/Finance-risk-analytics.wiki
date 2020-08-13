@@ -13,6 +13,23 @@ It will marked as 0 if the value remain positive, means the company will not def
 
 ![011size](https://user-images.githubusercontent.com/44000865/90152990-0f58aa00-dda6-11ea-921d-80335431eb93.PNG) ![012 profit](https://user-images.githubusercontent.com/44000865/90153148-3c0cc180-dda6-11ea-88e3-7dfab7019dc9.PNG)
 
+![liquid](https://user-images.githubusercontent.com/44000865/90153345-7aa27c00-dda6-11ea-882f-8690efecddca.PNG) ![mix](https://user-images.githubusercontent.com/44000865/90153370-842be400-dda6-11ea-9c8f-fa9c6e1a13ef.PNG)
+
+
+The table above represents the features and its category, which information they describe. 
+
+We have total 52 variables describing features of the company or the balance sheet of an organisation. Total assets, income, capital, sales, net worth is present year represents a business size. 
+Cost of equity at time of issue, changing stock price with market conditions, shares with the shareholders or with the company, capital employed after deducting all current liabilities from current assets gives information about the financial figure of the company owned by customer. 
+Income from all sources, all reserves and funds, net profit after paying all taxes – these information help evaluating the annual profits made by the company. Negative figures indicates company is in loss. 
+
+Creditors turnovers, debtors turnovers, finished goods turnover, Raw material, WIP turnover informs the liquidity or cash available with the company in certain period of time. Cash from per day sales, cash with respect to current liabilities, shareholders funds gives a figure of cash availability at any point of time. Contingent liabilities gives figure of cash availability during uncertain events. 
+
+Only feature PE on BSE represents the market sentiment. It describes current stock price divided by its earning per share. 
+Each feature in leverage category describes the money that is borrowed through various ways. 
+Networking capital and total expenses are very important features which helps to know the expenses done by customer and net capital he has with them with respect to size of business. 
+
+
+
 
 
 
