@@ -30,7 +30,31 @@ Networking capital and total expenses are very important features which helps to
 
 ### Missing value treatment    
 Most of variables have missing values. As we have both positive and negative values in each variable so we are imputing the missing values with median. Except one variable, “Equity face value”. This variable has two value either 10 or 100 so to impute this I have used “MICE” technique.
-Below are the variables with no missing values after imputation. 
+
+### Outliers 
+
+![1 out](https://user-images.githubusercontent.com/44000865/90174388-86e90200-ddc3-11ea-9249-c86a41206000.PNG)
+
+
+We have raw data set containing all information. 
+“Num” and “Deposits accepted by all banks” are removed as they are observed non significant to model.  
+The above figure represents the outliers through multi variate analysis. Linear model of company data set where “net worth next year” is dependent variable and rest all are predictors. Cooks distance is used to find outliers and we have got only 8 outliers here.  8 out of 3541 observations, which very low than 3% of entire data set. So we are removing these outliers from data set.
+
+### New Variable creation 
+
+“Net worth next year” is converted to factor variable “Default...1”. 0 for positive net worth values and 1 for negative net worth values.  
+4 new variables are created with respect to leverage, liquidity, size and profit. Debt to total assets ratio is ratio obtained by dividing total “borrowings” and “total assets”. Debt to liability ratio is obtained by dividing total “borrowings” by “total liabilities”. Net working capital to liability ratio is obtained by dividing “net working capital” to “current liabilities”. PAT to asset ratio is obtained by dividing “Profit after tax” to “total asset”. Few of these variables are used in “**altmaz Z score evaluation**” for India. 
+
+![new varibles](https://user-images.githubusercontent.com/44000865/90174695-0545a400-ddc4-11ea-8bd4-98ee7c888b68.PNG)
+
+### Model creation 
+
+As we have many ratios and variables that are used to create those ratios in this data set, removing few of those primary variables to avoid multicollinearity issue. Below is the final set of variables used to create our linear regression model. Total 40 variables.
+
+![final balanced data](https://user-images.githubusercontent.com/44000865/90175085-8ac95400-ddc4-11ea-8ca9-10f53e030a69.PNG)
+
+
+
 
 
 
