@@ -53,7 +53,80 @@ As we have many ratios and variables that are used to create those ratios in thi
 
 ![final balanced data](https://user-images.githubusercontent.com/44000865/90175085-8ac95400-ddc4-11ea-8ca9-10f53e030a69.PNG)
 
+### Balancing the data with SMOTE 
 
+We need a balanced data set to build logistic regression model as we have 93.37% non defaulters and 6.62% of defaulters. To bring balanced data set will use smote. The new data set “Balanced data” has both 50% defaulters and non defaulters.  
+
+# Creating logistic regression model with most significant variables 
+
+In order to find the best variables to predicts defaulters we used “blr_step_aic_both() “ function from library “Blorr”. 
+This function will do both forward selection and backward selection of variables from logmodel2 and provide us  model with best AIC score. 
+The above model displays the best model obtained from both forward and backward selection process. We are creating a new logistic regression model with those varibles of best model. This gives us an AIC score of 693.3. Now we have to do multicollinearity test to check if collinearity exists.  
+Multicollinearity test shows the “current time ratio” and “networking capital to liability ratio” has 10 and 11 respectively. So we have to remove one and rebuild the model.  
+
+![11 best model](https://user-images.githubusercontent.com/44000865/90175724-79cd1280-ddc5-11ea-9498-df1d3948a76c.PNG)
+
+ ### Final model build with these features 
+
+![15 fi](https://user-images.githubusercontent.com/44000865/90175939-d6c8c880-ddc5-11ea-9cd0-9dc130378f52.PNG)
+
+### ANALYSE COEFFICIENTS AND SIGNS 
+
+In our final model we have used total 16 variables. No multicollinearity is present, which confirms the vif test. From the Likelihood ratio test we have obtained a significant P-value, which means the Logistic regression model is valid.  
+The good news is in this model we all variables significant except  “current time ratios”.This value too shows a significant odds ratio of 0.97 rest all variables are having odds ratio above this. 
+
+“Debt to equity ratio times" and “Debt to total asset ratio” turns out to be the most significant variables.   
+The values odds close to 0 indicates very low probability of default and odds value close to infinity shows very high probability of default. In logistic regression model increasing X by one unit changes the log odds by Beta 1.The amount of change in Y due to one unit change in X will depend on current value of X.  
+Positive sign : regardless of the value of X, if coefficient beta 1 is positive then increasing X will be associated with increasing Y.  
+Negative sign: if coefficient Beta 1 is negative then increasing X will be associated with decreasing Y.  
+Through maximum likelihood function we try to find coefficients beta1 beta2 such that plugging these estimates for Y , yields a number close to 1 for who has defaulted and number close to 0 who did not defaulted.  
+Debt to equity ratio Times: 0.3327,Debt to total asset ratio: 0.0193,Pat as of total income:0.003, contingent liabilities. Networth 0.003,cash to average cost of sales per day.
+
+All these variables have Positive sign and coefficient value indicates that a unit increase in these variable values will increase the probability of default.  
+Shareholders funds: -0.0042, Reserves and funds, cumulative retained profits, EPS, change in stock, PE on BSE, PAT as of networth, deferred tax liabilities, cash profits as of total income, creditor turnovers, current ratio times- these variables have negative signs and coefficients value indicates that one unit increase in these values will decrease the probability of default.
+
+### PREDICT ACCURACY OF MODEL ON TRAIN AND VALIDATION DATASETS 
+
+**Accuracy**: Training model on the left shows accuracy of 85% and test model shows accuracy of 86%. 86% of the time it has predicted defaulters as defaulters and non-defaulters correctly.  
+**Sensitivity**: Training model sensitivity is 85% but test  model sensitivity is 90%, which indicates its a better model. A customer who has defaulted if the model predicts it as non defaulters then, it will bring mode loss to financing parties.  
+**Specificity**: Training model specificity is 85% but test model specificity is also 85%. This predicts non_defaulters as defaulter. A false prediction but it does not create insecurities for financial companies but yes it is not good on company portfolio. 
+
+![20 train](https://user-images.githubusercontent.com/44000865/90177400-1bedfa00-ddc8-11ea-9213-718f18693c22.PNG) ![24 test prediction](https://user-images.githubusercontent.com/44000865/90177416-227c7180-ddc8-11ea-8f62-736e2f5139fa.PNG)
+
+
+### ROC CURVE 
+
+![22](https://user-images.githubusercontent.com/44000865/90177575-63748600-ddc8-11ea-987e-1c589845d665.PNG)
+
+### Ordering the customers 
+
+Our 10 deciles sorted in descending order and shows count of customers that will default or non default falls into each bucket.  
+So we have customer who probabilities of default is high and towards end probability of non_defaulters.  
+KS value is very low at the 10th decile and very high at the 1st decile which indicates the probability of defaulters are high in 1st bucket.
+
+![25 deci](https://user-images.githubusercontent.com/44000865/90177834-bcdcb500-ddc8-11ea-85f8-3ddf06f8ed45.PNG) ![26](https://user-images.githubusercontent.com/44000865/90177849-c36b2c80-ddc8-11ea-9b48-2a48095685c2.PNG)
+
+
+This is list of most significant variables which helps us predicting the customer who is going default or not default next year.  
+They belong to each of the 4 factors Size, leverage, liquidity and profit. 
+Also our only variable in market sentiment turns out to be significant. Two ratios marked in RED are newly created variables from primary variables are also proved significant in predicting defaulters.  
+
+![last 31](https://user-images.githubusercontent.com/44000865/90178023-f2819e00-ddc8-11ea-9be8-3d3831df4f30.PNG)
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+ 
 
 
 
