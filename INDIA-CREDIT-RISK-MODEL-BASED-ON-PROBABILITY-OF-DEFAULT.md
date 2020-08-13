@@ -28,6 +28,11 @@ Only feature PE on BSE represents the market sentiment. It describes current sto
 Each feature in leverage category describes the money that is borrowed through various ways. 
 Networking capital and total expenses are very important features which helps to know the expenses done by customer and net capital he has with them with respect to size of business. 
 
+### Missing value treatment    
+Most of variables have missing values. As we have both positive and negative values in each variable so we are imputing the missing values with median. Except one variable, “Equity face value”. This variable has two value either 10 or 100 so to impute this I have used “MICE” technique.
+Below are the variables with no missing values after imputation. 
+
+
 
 
 
